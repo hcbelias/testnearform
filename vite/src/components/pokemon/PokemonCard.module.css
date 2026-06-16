@@ -1,0 +1,36 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--social-bg);
+  list-style: none;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: var(--shadow);
+  }
+}
+
+.image {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+
+.placeholder {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--code-bg);
+}
+
+.name {
+  text-transform: capitalize;
+  font-size: 14px;
+  color: var(--text-h);
+  margin: 0;
+}
