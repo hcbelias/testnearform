@@ -28,6 +28,13 @@
   background: var(--code-bg);
 }
 
+.id {
+  font-size: 12px;
+  color: var(--text-muted, var(--text));
+  margin: 0;
+  opacity: 0.6;
+}
+
 .name {
   text-transform: capitalize;
   font-size: 14px;

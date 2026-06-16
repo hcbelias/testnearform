@@ -15,10 +15,12 @@ export function PokemonCard({ pokemon }: Props) {
           className={styles.image}
           width={96}
           height={96}
+          loading="lazy"
         />
       ) : (
         <div className={styles.placeholder} aria-hidden="true" />
       )}
+      <p className={styles.id}>#{String(pokemon.id).padStart(3, '0')}</p>
       <p className={styles.name}>{pokemon.name}</p>
     </li>
   );
