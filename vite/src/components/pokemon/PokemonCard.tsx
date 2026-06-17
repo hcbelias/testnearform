@@ -1,13 +1,15 @@
 import type { Pokemon } from '../../types/pokemon';
 import styles from './PokemonCard.module.css';
 
-interface Props {
+interface PokemonCardProps {
   pokemon: Pokemon;
+  isPriority?: boolean;
+  onClick?: () => void;
 }
 
-export function PokemonCard({ pokemon }: Props) {
+export function PokemonCard({ pokemon, isPriority = false, onClick }: PokemonCardProps) {
   return (
-    <li className={styles.card}>
+    <li className={styles.card} onClick={onClick}>
       {pokemon.imageUrl ? (
         <img
           src={pokemon.imageUrl}
@@ -15,7 +17,8 @@ export function PokemonCard({ pokemon }: Props) {
           className={styles.image}
           width={96}
           height={96}
-          loading="lazy"
+          loading={isPriority ? 'eager' : 'lazy'}
+          decoding="async"
         />
       ) : (
         <div className={styles.placeholder} aria-hidden="true" />
